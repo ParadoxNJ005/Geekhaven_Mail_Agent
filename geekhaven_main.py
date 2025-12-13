@@ -73,12 +73,14 @@ while True:
         if "announcement" in intent:
             recipient = "students@iiita.ac.in"
             subject = "[CRITICAL ACTION] New Announcement Required"
-            event_description = (
-                f"Recipient: {recipient}\n"
-                f"Subject: {subject}\n"
-                f"Body: {body}\n"
+            event_description = body
+
+            run_announcement_generator(
+                recipient=recipient,
+                subject=subject,
+                event_description=event_description,
+                is_approved=False
             )
-            run_announcement_generator(event_description)
 
         # ---------------- BUDGET ----------------
         elif "budget" in intent or "finance" in intent:
